@@ -1,0 +1,21 @@
+<mujoco model="crisp_minimal_arm">
+  <compiler angle="radian"/>
+  <option timestep="0.01" gravity="0 0 -9.81"/>
+  <visual>
+    <global offwidth="320" offheight="240"/>
+  </visual>
+  <worldbody>
+    <light name="key" pos="0 -2 3" dir="0 1 -1"/>
+    <geom name="floor" type="plane" size="2 2 0.1" rgba="0.2 0.2 0.2 1"/>
+    <body name="base" pos="0 0 0.25">
+      <geom name="base_geom" type="box" size="0.15 0.15 0.25" rgba="0.4 0.4 0.45 1"/>
+      <body name="link" pos="0 0 0.25">
+        <joint name="hinge" type="hinge" axis="0 1 0" range="-1 1"/>
+        <geom name="link_geom" type="capsule" fromto="0 0 0 0.45 0 0" size="0.05" rgba="0.2 0.6 0.9 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="hinge_position" joint="hinge" kp="30" ctrllimited="true" ctrlrange="-1 1"/>
+  </actuator>
+</mujoco>

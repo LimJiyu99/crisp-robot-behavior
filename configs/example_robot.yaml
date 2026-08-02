@@ -1,0 +1,42 @@
+# Replace this path with a locally obtained, properly licensed MuJoCo XML/MJCF.
+# Relative paths are resolved from this configuration file.
+model_path: ../robot_assets/your_robot_scene.xml
+output_dir: ../outputs/example_robot
+
+render:
+  width: 640
+  height: 480
+
+camera:
+  full:
+    azimuth: 180.0
+    elevation: -15.0
+    distance_multiplier: 2.4
+  zoom:
+    azimuth: 135.0
+    elevation: -10.0
+    distance_multiplier: 0.65
+
+visualization:
+  target: replace_with_an_actuator_or_joint_name
+  settling_steps: 200
+  range_fraction: 0.5
+
+trajectory:
+  type: sinusoidal
+  actuator: replace_with_an_actuator_name
+  amplitude: 0.25
+  frequency_hz: 0.5
+  offset: 0.0
+  duration: 4.0
+  sample_rate_hz: 60.0
+
+video:
+  fps: 30
+  filename: predefined_motion.mp4
+
+keyframes:
+  tracked_actuator: replace_with_an_actuator_name
+  velocity_epsilon: 0.001
+  minimum_interval_s: 0.20
+  similarity_threshold: 0.01

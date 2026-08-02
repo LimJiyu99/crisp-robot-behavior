@@ -1,0 +1,28 @@
+model_path: minimal_arm.xml
+output_dir: ../generated_outputs
+render:
+  width: 160
+  height: 120
+camera:
+  full: {}
+  zoom: {}
+visualization:
+  target: hinge_position
+  settling_steps: 10
+  range_fraction: 0.5
+trajectory:
+  type: sinusoidal
+  actuator: hinge_position
+  amplitude: 0.4
+  frequency_hz: 2.0
+  offset: 0.0
+  duration: 0.5
+  sample_rate_hz: 100.0
+video:
+  fps: 20
+  filename: motion.mp4
+keyframes:
+  tracked_actuator: hinge_position
+  velocity_epsilon: 0.001
+  minimum_interval_s: 0.05
+  similarity_threshold: 0.01
