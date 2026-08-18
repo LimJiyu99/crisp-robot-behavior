@@ -1,4 +1,4 @@
-"""Safe, predefined actuator trajectories; no generated Python is executed."""
+"""Declared actuator trajectories and trajectory-file parsing."""
 
 from __future__ import annotations
 

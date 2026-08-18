@@ -32,7 +32,7 @@ def _enum_name(enum_type: type, value: int) -> str:
 
 @dataclass(frozen=True)
 class JointMetadata:
-    """Publicly useful metadata for one MuJoCo joint."""
+    """Serializable metadata for one MuJoCo joint."""
 
     name: str
     joint_id: int
@@ -45,7 +45,7 @@ class JointMetadata:
 
 @dataclass(frozen=True)
 class ActuatorMetadata:
-    """Publicly useful metadata for one MuJoCo actuator."""
+    """Serializable metadata for one MuJoCo actuator."""
 
     name: str
     actuator_id: int

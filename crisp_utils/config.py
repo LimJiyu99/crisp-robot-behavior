@@ -1,4 +1,4 @@
-"""Small YAML configuration helpers used by the public examples."""
+"""Small YAML configuration helpers for the example scripts."""
 
 from __future__ import annotations
 

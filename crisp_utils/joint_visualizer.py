@@ -48,9 +48,7 @@ def safe_range_values(lower: float, upper: float, default: float, fraction: floa
     """Select negative/default/positive values inside a safe allowed range.
 
     The paper's visualization uses samples at 50% of the distance from the
-    simulator default to each limit.  The original notebook implementation
-    used ``0.5 * min`` and ``0.5 * max`` for zero defaults; this generalizes
-    that rule to nonzero default states.
+    simulator default to each limit and supports nonzero default states.
     """
 
     if lower > upper:

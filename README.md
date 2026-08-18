@@ -33,8 +33,7 @@ The paper's central contributions are:
   social appropriateness and naturalness of generated behavior.
 
 See [the conceptual pipeline](docs/pipeline_overview.md) for the full
-research-system diagram and the boundary between the research architecture and
-this code release.
+research-system diagram.
 
 ## What you can run in this release
 
@@ -91,31 +90,24 @@ Outputs are created beneath `output_dir` in the config:
 - `predefined_motion/trajectory_run.json` and an MP4 recording.
 - `keyframes/frames/`: full-body/zoomed image pairs and `keyframes.json`.
 
-MuJoCo Menagerie and other third-party assets observed in the source workspace
-have their own per-asset licenses; this release does not redistribute them.
+MuJoCo Menagerie and other third-party robot assets have their own licenses;
+this repository does not redistribute them.
 
-## Public Release Scope
+## Scope of this repository
 
-This is a partial reference implementation of the reusable simulation,
-visualization, visual-logging, and numeric-search utilities used around CRISP.
-It does **not** include the end-to-end LLM/VLM pipeline: behavior generation,
-joint-code generation, motion evaluation, error-step localization,
-refinement-proposal generation, automatic replanning, prompt templates,
-few-shot examples, API integration, ablation code, or human-study data.
+This repository contains reusable MuJoCo utilities for simulation,
+visualization, visual logging, and numeric search around CRISP. It does not
+include the end-to-end LLM/VLM components for behavior generation, joint-code
+generation, motion evaluation, or automatic replanning, nor prompt templates,
+API integration, ablation code, or human-study data.
 
-The LLM/VLM-facing paper components are documented conceptually only. For the
-precise source-to-release boundary, see
-[docs/SOURCE_MAPPING.md](docs/SOURCE_MAPPING.md).
+The LLM/VLM-facing components are described in the pipeline overview.
 
 ## Documentation
 
-- [Pipeline overview](docs/pipeline_overview.md): conceptual CRISP architecture
-  and released/non-released boundaries.
+- [Pipeline overview](docs/pipeline_overview.md): conceptual CRISP architecture.
 - [Implementation notes](docs/IMPLEMENTATION_NOTES.md): behavior of the public
   MuJoCo utilities.
-- [Source mapping](docs/SOURCE_MAPPING.md): provenance and release boundary.
-- [Release checklist](docs/RELEASE_CHECKLIST.md): contents and recorded test
-  status for this release.
 
 ## Citation
 
@@ -134,8 +126,8 @@ precise source-to-release boundary, see
 pytest
 ```
 
-The test suite uses a newly authored one-joint MJCF test fixture, not a copied
-robot asset. The rendering/video integration test skips with an explicit reason
-if the current machine has no usable off-screen MuJoCo renderer. In an
-environment with unrelated globally installed pytest plugins, use
-`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest` to isolate this suite.
+The test suite uses a one-joint MJCF test fixture. The rendering/video
+integration test skips with an explicit reason if the current machine has no
+usable off-screen MuJoCo renderer. In an environment with unrelated globally
+installed pytest plugins, use `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest` to
+isolate this suite.

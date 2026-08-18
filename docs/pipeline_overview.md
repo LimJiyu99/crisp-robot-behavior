@@ -1,22 +1,22 @@
-# CRISP pipeline overview (documentation only)
+# CRISP pipeline overview
 
 CRISP is organized around five conceptual modules. This repository implements
-only the local simulation, visual logging, and numeric-search utilities shown
-in brackets below; it deliberately provides no executable orchestration.
+the local simulation, visual logging, and numeric-search utilities described
+below.
 
 | Conceptual module | Conceptual input | Conceptual output | Status here |
 | --- | --- | --- | --- |
 | Robot Structure Analyzer | Robot structural file | controllable joints, limits, morphology, visual joint dictionary | Metadata and visual dictionary utilities only |
-| Robot Behavior Generator | Interaction situation and robot capability description | time-ordered behavior steps | Not implemented |
-| Joint Code Generator | behavior steps, joint metadata, visual dictionary | joint-control sequence | Not implemented |
-| Motion Evaluator | behavior context and visual log | critique and, if needed, refinement information | Not implemented |
+| Robot Behavior Generator | Interaction situation and robot capability description | time-ordered behavior steps | Not included in this release |
+| Joint Code Generator | behavior steps, joint metadata, visual dictionary | joint-control sequence | Not included in this release |
+| Motion Evaluator | behavior context and visual log | critique and, if needed, refinement information | Not included in this release |
 | Behavior Refiner | a proposed numeric adjustment and external rewards | improved joint value or completion | Standalone RAS numeric search only |
 
-The omitted modules are prompt-based LLM/VLM components in the research system.
-Their interface can be expressed only at a high level here: structured robot
-and scenario data in; behavior plans, controls, critiques, or refinement
-information out. No prompt, scoring rule, parser, model client, or connection
-between those interfaces is released.
+The remaining modules are prompt-based LLM/VLM components in the research
+system. At a high level, they transform structured robot and scenario data into
+behavior plans, controls, critiques, or refinement information. Prompt
+templates, scoring rules, parsers, model clients, and their orchestration are
+not included here.
 
 ## Conceptual data flow
 
@@ -27,9 +27,9 @@ Robot structural file
 Robot Structure Analyzer ----> joint metadata + ROM full/zoom images
         |                                      |
         |                                      v
-        |                         Joint Code Generator (not released)
+        |                         Joint Code Generator (not included)
         v                                      |
-Robot Behavior Generator (not released)        v
+Robot Behavior Generator (not included)        v
         |                              predefined joint controls
         +--------------------------------------+
                                                |
@@ -38,12 +38,12 @@ Robot Behavior Generator (not released)        v
                          (full and zoomed keyframe images)
                                                |
                                                v
-                         Motion Evaluator (not released)
+                         Motion Evaluator (not included)
                                                |
                                                v
-                         Behavior Refiner (not released)
+                         Behavior Refiner (not included)
                                                |
-                                      RAS numeric search [released]
+                                      RAS numeric search [included]
 ```
 
 The visual logger's image pairs are conceptually inputs to the Motion
@@ -51,7 +51,7 @@ Evaluator. RAS is conceptually internal to the Behavior Refiner; it is exposed
 here solely as a standalone numeric algorithm that accepts externally supplied
 candidate rewards.
 
-## Non-executable pseudocode
+## Pipeline sketch
 
 ```text
 analyze robot structure and make ROM visual references
@@ -64,5 +64,5 @@ if a numeric joint adjustment is required:
     update only the candidate search width with RAS
 ```
 
-This is a documentation diagram, not a controller specification. The complete
-generate–evaluate–regenerate loop is intentionally absent.
+This diagram summarizes the full research pipeline; the repository contains
+the utilities identified above.
