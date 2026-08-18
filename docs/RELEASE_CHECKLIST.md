@@ -1,8 +1,7 @@
-# Release checklist
+# Public release checklist
 
-Checked after creating the release tree on 2026-08-02. The checks below cover
-`crisp_public_release/` only; original workspace files were neither changed nor
-included.
+Recorded for the public repository on 2026-08-02. The checks below cover this
+repository only; original workspace files were neither changed nor included.
 
 | Check | Result | Evidence / action |
 | --- | --- | --- |
@@ -20,23 +19,23 @@ included.
 | Dependency declaration | Pass | Runtime dependencies are declared in `pyproject.toml` and `requirements.txt`; pytest is declared as a development extra. |
 | Functional test status | See below | Unit tests passed; renderer-dependent integration is skipped only because this environment cannot create an off-screen GL context. |
 
-## Static commands used
+## Recorded static checks
 
-The final scan searched executable files for network/API markers and dynamic
-execution, searched the full release for absolute local paths and secret-like
-tokens, and listed notebook/media extensions. All searches returned no matches
-for prohibited executable content.
+The recorded scan searched executable files for network/API markers and dynamic
+execution, searched the repository for absolute local paths and secret-like
+tokens, and listed notebook/media extensions. It found no prohibited executable
+content.
 
-## Test status
+## Recorded test status
 
-The final local test command is:
+The local test command recorded for this release is:
 
 ```bash
 PYTHONPATH=. PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -q
 ```
 
-Expected local status recorded for this release: six tests pass and the single
-renderer/video integration test is skipped with an explicit message if MuJoCo
-cannot initialize an off-screen renderer. This workspace's EGL and OSMesa
-backends were unavailable, so image/video capture must be rerun on a host with
-a usable MuJoCo off-screen OpenGL backend before publication.
+Recorded local status: six tests passed and the single renderer/video integration
+test was skipped with an explicit message because MuJoCo could not initialize
+an off-screen renderer. This workspace's EGL and OSMesa backends were
+unavailable. Image/video capture still needs to be rerun on a host with a usable
+MuJoCo off-screen OpenGL backend.

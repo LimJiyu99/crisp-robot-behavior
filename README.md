@@ -1,62 +1,58 @@
-# CRISP public utilities
+# CRISP: The Robot's Inner Critic
 
-Reference utilities accompanying *The Robot's Inner Critic: Self-Refinement of
-Social Behaviors through VLM-Based Replanning* (Jiyu Lim, Youngwoo Yoon, and
-Kwanghyun Park, ICRA 2026).
+> **ICRA 2026** · *The Robot's Inner Critic: Self-Refinement of Social Behaviors through VLM-based Replanning*
 
-> This repository provides a partial reference implementation of selected simulation, visualization, visual logging, and search components used in CRISP. It does not include the complete LLM/VLM prompting, behavior generation, motion evaluation, or iterative replanning pipeline.
+**[Project Page](https://limjiyu99.github.io/inner-critic/)** · **[Paper (arXiv)](https://arxiv.org/abs/2603.20164)**
 
-## Scope
+CRISP (*Critique-and-Replan for Interactive Social Presence*) enables a robot
+to inspect its own social behavior with a vision-language model (VLM), then
+iteratively refine the behavior toward more natural and context-appropriate
+motion.
 
-CRISP analyzes a robot model, uses visual references while forming joint-level
-motion, and uses visual logs during refinement. This release contains only the
-reusable, local MuJoCo utilities around that process:
+## Research idea
 
-- XML/MJCF loading, reset, timestep reporting, and off-screen rendering
-- joint and actuator metadata inspection with JSON export
-- negative/default/positive joint range-of-motion images in full and zoom views
-- declared target-pose, piecewise, sinusoidal, JSON/YAML, and CSV trajectories
-- state recording and FPS-controlled MP4 recording
-- target-pose and zero-angular-velocity keyframe selection with dual-view logs
-- standalone, seeded Reward-based Adaptive Search (RAS)
+In the full CRISP research pipeline, a robot structural description provides
+the information needed to produce and improve social behavior: the system
+identifies controllable joints and their constraints, creates visual
+joint-range references, forms behavior and joint-control proposals, and
+evaluates simulated motion with a VLM-based social critic. The resulting
+feedback guides iterative refinement through reward-based search.
 
-It intentionally does **not** contain Robot Behavior Generator, Joint Code
-Generator, VLM Motion Evaluator, error-step localization, refinement-proposal
-generation, automatic replanning, prompt templates, few-shot examples, API
-integration, ablation code, or human-study data. In particular, no actual
-research prompt is included.
-
-See [docs/pipeline_overview.md](docs/pipeline_overview.md) for the conceptual
-CRISP architecture and [docs/SOURCE_MAPPING.md](docs/SOURCE_MAPPING.md) for
-the source-to-release boundary.
-
-## Requirements and installation
-
-Use Python 3.9+ and MuJoCo 3.2+ (the utilities were checked against the local
-MuJoCo 3.3.0 installation during development). An off-screen OpenGL backend is
-also required for the rendering examples; configure MuJoCo for your platform
-when a headless environment does not expose one.
-
-```bash
-cd crisp_public_release
-python -m pip install -e ".[dev]"
+```text
+Robot structure → joint constraints + visual references → behavior and joint controls
+       → simulated motion + visual log → VLM critique → reward-based refinement
 ```
 
-## Robot assets
+The paper's central contributions are:
 
-No robot asset is bundled here. Obtain an XML/MJCF model and all of its
-dependencies under terms that permit your intended use, then edit
-`configs/example_robot.yaml` so `model_path` points to its scene file. Paths
-are relative to the configuration file, not hard-coded absolute paths. Also
-replace the placeholder actuator names in `trajectory` and `keyframes`, or pass
-them on the command line after using the inspector.
+- A cross-platform social-behavior framework grounded in a robot's structural
+  file rather than a platform-specific robot API.
+- Visual joint-range references and full/zoomed motion logs that support
+  generation and critique of fine-grained joint motion.
+- Iterative VLM-based critique and reward-based refinement for improving the
+  social appropriateness and naturalness of generated behavior.
 
-MuJoCo Menagerie and other third-party assets observed in the source workspace
-have their own per-asset licenses; this release does not redistribute them.
+See [the conceptual pipeline](docs/pipeline_overview.md) for the full
+research-system diagram and the boundary between the research architecture and
+this code release.
 
-## Examples
+## What you can run in this release
 
-After editing the example configuration for your local model:
+This repository provides reusable, local MuJoCo utilities around the CRISP
+workflow. After supplying your own compatible XML/MJCF robot asset, you can:
+
+- Inspect joint and actuator metadata, limits, and MuJoCo addresses; export
+  the result as JSON.
+- Render negative/default/positive joint range-of-motion views in full-body
+  and zoomed camera views.
+- Run declared numeric target-pose, piecewise, sinusoidal, YAML/JSON, or CSV
+  trajectories; record state logs and an FPS-controlled MP4.
+- Select completion or zero-angular-velocity keyframes and write paired
+  full-body/zoomed images with JSON metadata.
+- Run a standalone, seeded Reward-based Adaptive Search (RAS) demonstration
+  with externally supplied numeric rewards.
+
+The example commands map directly to these capabilities:
 
 ```bash
 python examples/inspect_robot.py --config configs/example_robot.yaml
@@ -66,36 +62,66 @@ python examples/extract_motion_keyframes.py --config configs/example_robot.yaml 
 python examples/run_ras_demo.py
 ```
 
-`run_predefined_motion.py` also accepts `--trajectory path/to/trajectory.yaml`
-(or JSON/CSV). A trajectory file contains declared numeric controls only; this
-release never executes code stored in a trajectory file. CSV needs a `timestamp`
-or `time` column, with other columns named after actuators.
+## Requirements and installation
+
+Use Python 3.9+ and MuJoCo 3.2+. The utilities were checked against a local
+MuJoCo 3.3.0 installation during development. The rendering examples also need
+an off-screen OpenGL backend; configure MuJoCo for your platform if a headless
+environment does not expose one.
+
+```bash
+git clone https://github.com/LimJiyu99/crisp-robot-behavior.git
+cd crisp-robot-behavior
+python -m pip install -e ".[dev]"
+```
+
+## Robot assets and outputs
+
+No robot asset is bundled here. Obtain an XML/MJCF model and all of its
+dependencies under terms that permit your intended use, then edit
+`configs/example_robot.yaml` so `model_path` points to its scene file. Paths
+are relative to the configuration file. Replace the placeholder actuator names
+in `trajectory` and `keyframes`, or use the inspector output to determine them.
 
 Outputs are created beneath `output_dir` in the config:
 
-- `metadata.json`: joint, actuator, qpos/dof address, joint range, and ctrl range
-- `joint_ranges/<target>/`: six ROM images and an image manifest
-- `predefined_motion/trajectory_run.json` and an MP4 recording
-- `keyframes/frames/`: full-body/zoomed image pairs and `keyframes.json`
+- `metadata.json`: joint/actuator names, addresses, joint ranges, and control
+  ranges.
+- `joint_ranges/<target>/`: six ROM images and an image manifest.
+- `predefined_motion/trajectory_run.json` and an MP4 recording.
+- `keyframes/frames/`: full-body/zoomed image pairs and `keyframes.json`.
 
-## Paper correspondence
+MuJoCo Menagerie and other third-party assets observed in the source workspace
+have their own per-asset licenses; this release does not redistribute them.
 
-| Paper component | Public utility |
-| --- | --- |
-| Robot Structure Analyzer (model facts) | `model_loader.py`, `joint_inspector.py` |
-| Joint Motion Visualizer | `joint_visualizer.py`, `camera.py`, `renderer.py` |
-| Simulation visual evidence | `trajectory.py`, `trajectory_runner.py`, `video_recorder.py` |
-| Keyframe-based Visual Logger | `keyframe_extractor.py`, `dual_view_logger.py` |
-| Behavior Refiner's numeric RAS portion | `ras.py` |
+## Public Release Scope
 
-The LLM/VLM-facing portions of the corresponding paper sections are described
-only conceptually in the documentation and are not executable here.
+This is a partial reference implementation of the reusable simulation,
+visualization, visual-logging, and numeric-search utilities used around CRISP.
+It does **not** include the end-to-end LLM/VLM pipeline: behavior generation,
+joint-code generation, motion evaluation, error-step localization,
+refinement-proposal generation, automatic replanning, prompt templates,
+few-shot examples, API integration, ablation code, or human-study data.
+
+The LLM/VLM-facing paper components are documented conceptually only. For the
+precise source-to-release boundary, see
+[docs/SOURCE_MAPPING.md](docs/SOURCE_MAPPING.md).
+
+## Documentation
+
+- [Pipeline overview](docs/pipeline_overview.md): conceptual CRISP architecture
+  and released/non-released boundaries.
+- [Implementation notes](docs/IMPLEMENTATION_NOTES.md): behavior of the public
+  MuJoCo utilities.
+- [Source mapping](docs/SOURCE_MAPPING.md): provenance and release boundary.
+- [Release checklist](docs/RELEASE_CHECKLIST.md): contents and recorded test
+  status for this release.
 
 ## Citation
 
 ```bibtex
 @inproceedings{lim2026crisp,
-  title={The Robot's Inner Critic: Self-Refinement of Social Behaviors through VLM-Based Replanning},
+  title={The Robot's Inner Critic: Self-Refinement of Social Behaviors through VLM-based Replanning},
   author={Lim, Jiyu and Yoon, Youngwoo and Park, Kwanghyun},
   booktitle={IEEE International Conference on Robotics and Automation (ICRA)},
   year={2026}
