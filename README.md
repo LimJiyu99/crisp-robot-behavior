@@ -75,7 +75,8 @@ python -m pip install -e ".[dev]"
 
 ## Robot assets and outputs
 
-No robot asset is bundled here. Obtain an XML/MJCF model and all of its
+No third-party research robot model is bundled here; tests use a minimal
+synthetic MJCF fixture. Obtain an XML/MJCF model and all of its
 dependencies under terms that permit your intended use, then edit
 `configs/example_robot.yaml` so `model_path` points to its scene file. Paths
 are relative to the configuration file. Replace the placeholder actuator names

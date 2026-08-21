@@ -9,7 +9,11 @@ description = "Selected MuJoCo simulation, visualization, visual logging, and RA
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
-authors = [{name = "CRISP authors"}]
+authors = [
+  {name = "Jiyu Lim"},
+  {name = "Youngwoo Yoon"},
+  {name = "Kwanghyun Park"},
+]
 dependencies = [
   "mujoco>=3.2",
   "numpy>=1.24",

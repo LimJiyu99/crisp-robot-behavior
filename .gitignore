@@ -6,3 +6,6 @@ outputs/
 *.mp4
 *.avi
 *.mov
+*.egg-info/
+build/
+dist/
