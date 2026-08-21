@@ -63,9 +63,8 @@ python examples/run_ras_demo.py
 
 ## Requirements and installation
 
-Use Python 3.9+ and MuJoCo 3.2+. The utilities were checked against a local
-MuJoCo 3.3.0 installation during development. The rendering examples also need
-an off-screen OpenGL backend; configure MuJoCo for your platform if a headless
+Use Python 3.9+ and MuJoCo 3.2+. Rendering examples require a working
+off-screen OpenGL backend; configure MuJoCo for your platform if a headless
 environment does not expose one.
 
 ```bash
@@ -123,11 +122,11 @@ The LLM/VLM-facing components are described in the pipeline overview.
 ## Tests
 
 ```bash
-pytest
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -q
 ```
 
 The test suite uses a one-joint MJCF test fixture. The rendering/video
 integration test skips with an explicit reason if the current machine has no
-usable off-screen MuJoCo renderer. In an environment with unrelated globally
-installed pytest plugins, use `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest` to
-isolate this suite.
+usable off-screen MuJoCo renderer. Disabling plugin autoload avoids unrelated
+pytest plugins installed by environments such as ROS 2 from interfering with
+this suite.

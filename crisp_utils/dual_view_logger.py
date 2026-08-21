@@ -74,7 +74,7 @@ def log_dual_view_keyframes(
             if sample is None:
                 raise ValueError(f"Keyframe references missing sample index {keyframe.sample_index}.")
             _restore_sample(session, sample)
-            full = render_rgb(renderer, session.data, make_camera(session.model, full_camera))
+            full = render_rgb(renderer, session.data, make_camera(session.model, full_camera, data=session.data))
             zoom = render_rgb(
                 renderer,
                 session.data,

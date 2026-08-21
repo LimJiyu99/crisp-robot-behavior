@@ -110,7 +110,7 @@ def run_trajectory(
     while data.time < trajectory.duration:
         _apply_controls(data, model, ids, trajectory.control_at(float(data.time)))
         mujoco.mj_step(model, data)
-        if frame_callback is not None:
+        if frame_callback is not None and data.time + 1e-12 < trajectory.duration:
             frame_callback(data, float(data.time))
         should_sample = sample_rate_hz is None or data.time + 1e-12 >= next_sample_time
         if should_sample:

@@ -30,7 +30,7 @@ def main() -> None:
     renderer = create_renderer(session, int(render_config.get("width", 640)), int(render_config.get("height", 480)))
     video_config = config.get("video", {})
     video_path = output_dir / str(video_config.get("filename", "predefined_motion.mp4"))
-    camera = make_camera(session.model, full_camera)
+    camera = make_camera(session.model, full_camera, data=session.data)
     try:
         with VideoRecorder(video_path, float(video_config.get("fps", 30))) as video:
             def capture(data, time_s: float) -> None:  # type: ignore[no-untyped-def]

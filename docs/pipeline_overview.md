@@ -4,13 +4,13 @@ CRISP is organized around five conceptual modules. This repository implements
 the local simulation, visual logging, and numeric-search utilities described
 below.
 
-| Conceptual module | Conceptual input | Conceptual output | Status here |
-| --- | --- | --- | --- |
-| Robot Structure Analyzer | Robot structural file | controllable joints, limits, morphology, visual joint dictionary | Metadata and visual dictionary utilities only |
-| Robot Behavior Generator | Interaction situation and robot capability description | time-ordered behavior steps | Not included in this release |
-| Joint Code Generator | behavior steps, joint metadata, visual dictionary | joint-control sequence | Not included in this release |
-| Motion Evaluator | behavior context and visual log | critique and, if needed, refinement information | Not included in this release |
-| Behavior Refiner | a proposed numeric adjustment and external rewards | improved joint value or completion | Standalone RAS numeric search only |
+| Conceptual module | Input | Processing | Output | Status here |
+| --- | --- | --- | --- | --- |
+| Robot Structure Analyzer | Robot structural file | Extracts movable joints and limits; renders range-of-motion references | Joint metadata and visual joint dictionary | Metadata and visualization utilities |
+| Robot Behavior Generator | Interaction context and robot capability description | Forms a socially appropriate, time-ordered response | Behavior steps | Not included in this release |
+| Joint Code Generator | Behavior steps, joint metadata, and ROM references | Selects relevant joints and values from visual references | Joint-control sequence | Not included in this release |
+| Motion Evaluator | Behavior context, behavior steps, and visual log | Assesses motion, identifies an erroneous step, and proposes a refinement | Critique and refinement proposal | Not included in this release |
+| Behavior Refiner | Refinement proposal, candidate values, and rewards | Evaluates candidates and adapts numeric search width | Improved value or completion | Standalone RAS numeric search |
 
 The remaining modules are prompt-based LLM/VLM components in the research
 system. At a high level, they transform structured robot and scenario data into

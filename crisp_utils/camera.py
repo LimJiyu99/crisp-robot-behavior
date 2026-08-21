@@ -15,7 +15,7 @@ class CameraSpec:
 
     azimuth: float = 180.0
     elevation: float = -15.0
-    distance_multiplier: float = 2.4
+    distance_multiplier: float = 1.5
     minimum_distance: float = 0.5
     lookat: tuple[float, float, float] | None = None
 
@@ -46,18 +46,32 @@ DEFAULT_FULL_CAMERA = CameraSpec()
 DEFAULT_ZOOM_CAMERA = CameraSpec(azimuth=135.0, elevation=-10.0, distance_multiplier=0.65)
 
 
-def _model_center_and_extent(model: mujoco.MjModel) -> tuple[np.ndarray, float]:
-    """Return a stable model-based center and positive scale estimate."""
+def _scene_center_and_extent(model: mujoco.MjModel, data: mujoco.MjData | None = None) -> tuple[np.ndarray, float]:
+    """Return a center and scale estimate from the current scene geometry."""
+
+    if data is not None and model.ngeom:
+        positions = np.asarray(data.geom_xpos, dtype=float)
+        finite_positions = positions[np.all(np.isfinite(positions), axis=1)]
+        if len(finite_positions):
+            minimum = finite_positions.min(axis=0)
+            maximum = finite_positions.max(axis=0)
+            return (minimum + maximum) / 2.0, max(float(np.linalg.norm(maximum - minimum)), 1e-3)
 
     center = np.asarray(model.stat.center, dtype=float).copy()
     extent = max(float(model.stat.extent), 1e-3)
     return center, extent
 
 
-def make_camera(model: mujoco.MjModel, spec: CameraSpec, target: np.ndarray | None = None) -> mujoco.MjvCamera:
-    """Create a MuJoCo free camera for a model center or a supplied body target."""
+def make_camera(
+    model: mujoco.MjModel,
+    spec: CameraSpec,
+    target: np.ndarray | None = None,
+    *,
+    data: mujoco.MjData | None = None,
+) -> mujoco.MjvCamera:
+    """Create a MuJoCo free camera for the current scene or a supplied body target."""
 
-    center, extent = _model_center_and_extent(model)
+    center, extent = _scene_center_and_extent(model, data)
     camera = mujoco.MjvCamera()
     mujoco.mjv_defaultFreeCamera(model, camera)
     if spec.lookat is not None:
@@ -82,7 +96,7 @@ def camera_for_joint_body(
     """Aim a zoom camera at the body carrying ``joint_id`` or fall back to full body."""
 
     if joint_id is None or not 0 <= joint_id < model.njnt:
-        return make_camera(model, spec)
+        return make_camera(model, spec, data=data)
     body_id = int(model.jnt_bodyid[joint_id])
     target = np.asarray(data.xpos[body_id], dtype=float).copy()
-    return make_camera(model, spec, target=target)
+    return make_camera(model, spec, target=target, data=data)

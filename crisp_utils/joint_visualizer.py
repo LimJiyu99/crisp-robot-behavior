@@ -155,7 +155,7 @@ def visualize_range_of_motion(
     try:
         for label, value in values.items():
             _apply_state(session, target_kind, target_id, value, settling_steps)
-            full = render_rgb(renderer, session.data, make_camera(session.model, full_camera))
+            full = render_rgb(renderer, session.data, make_camera(session.model, full_camera, data=session.data))
             zoom = render_rgb(
                 renderer,
                 session.data,

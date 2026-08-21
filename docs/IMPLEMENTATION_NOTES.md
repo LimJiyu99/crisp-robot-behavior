@@ -9,7 +9,7 @@ call forward kinematics; direct actuators receive a bounded ctrl value and are
 simulated for configurable settling steps.
 
 For every state, `joint_visualizer.py` saves separate full-body and zoomed
-images. The full view derives its center/scale from MuJoCo model statistics;
+images. The full view is centered and scaled from the current scene geometry;
 the zoom looks at the body attached to the directly transmitted joint. Tendon
 and site actuators have no unique direct-joint body and therefore use the
 full-body fallback unless the caller selects a joint itself.
@@ -21,7 +21,8 @@ values, or declared YAML/JSON/CSV data. They are never converted to Python or
 evaluated dynamically. Actuator names are validated and finite control ranges
 are clipped on each step. State logs contain qpos, qvel, ctrl, sample index,
 and timestamp. `VideoRecorder` samples rendered RGB frames at a requested FPS
-and delegates encoding to `imageio-ffmpeg`.
+and delegates encoding to `imageio-ffmpeg`; the example video excludes a
+duplicate terminal frame so encoded duration tracks the simulated interval.
 
 ## Keyframes
 

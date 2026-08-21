@@ -30,3 +30,17 @@ def test_predefined_trajectory_runs_and_clips_controls(tmp_path: Path) -> None:
 
     pose_run = run_trajectory(session, target_pose({"hinge_position": 0.5}, duration=0.05))
     assert pose_run.samples[-1].ctrl[0] == 0.5
+
+
+def test_frame_callback_uses_times_before_the_trajectory_end() -> None:
+    """A fixed-FPS encoder receives no duplicate frame at the terminal sample."""
+
+    session = load_model(ASSET)
+    capture_times: list[float] = []
+    run = run_trajectory(
+        session,
+        target_pose({"hinge_position": 0.5}, duration=0.05),
+        frame_callback=lambda _data, time_s: capture_times.append(time_s),
+    )
+    assert run.duration == 0.05
+    assert capture_times == [0.0, 0.01, 0.02, 0.03, 0.04]

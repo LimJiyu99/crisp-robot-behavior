@@ -34,7 +34,7 @@ def test_public_simulation_visualization_and_logging(tmp_path: Path) -> None:
         assert all(Path(state.full_image).is_file() and Path(state.zoom_image).is_file() for state in rom.states)
 
         trajectory = sinusoidal_trajectory("hinge_position", amplitude=0.4, frequency_hz=2.0, duration=0.8)
-        camera = make_camera(session.model, DEFAULT_FULL_CAMERA)
+        camera = make_camera(session.model, DEFAULT_FULL_CAMERA, data=session.data)
         video_path = tmp_path / "motion.mp4"
         with VideoRecorder(video_path, fps=20) as recorder:
             run = run_trajectory(
