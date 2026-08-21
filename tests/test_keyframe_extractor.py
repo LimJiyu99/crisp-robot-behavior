@@ -18,10 +18,14 @@ def test_zero_crossing_prefers_smallest_velocity() -> None:
 
 
 def test_continuous_keyframes_apply_minimum_interval_and_target_completion() -> None:
-    """Selection retains endpoints while target poses use exactly their last sample."""
+    """Default selection keeps turning points; endpoints remain opt-in."""
 
     samples = [_sample(0, -1.0, 0.0), _sample(1, 0.0, 0.5), _sample(2, 1.0, 1.0), _sample(3, 1.0, 1.2)]
     selection = continuous_motion_keyframes(samples, 0, minimum_interval_s=0.05, similarity_threshold=0.001)
+    assert [frame.sample_index for frame in selection.keyframes] == [1]
+    selection = continuous_motion_keyframes(
+        samples, 0, minimum_interval_s=0.05, similarity_threshold=0.001, include_endpoints=True
+    )
     assert [frame.sample_index for frame in selection.keyframes] == [0, 1, 3]
     completion = target_pose_completion(samples)
     assert completion.keyframes[0].sample_index == 3

@@ -97,12 +97,12 @@ def continuous_motion_keyframes(
     velocity_epsilon: float = 1e-3,
     minimum_interval_s: float = 0.2,
     similarity_threshold: float = 0.01,
-    include_endpoints: bool = True,
+    include_endpoints: bool = False,
 ) -> KeyframeSelection:
     """Select de-duplicated zero-crossing keyframes for continuous motion.
 
-    Endpoints are included by default to preserve the beginning and end of the
-    motion context; set ``include_endpoints=False`` for turning points only.
+    Turning points are selected by default; set ``include_endpoints=True`` to
+    also preserve the beginning and end of the motion context.
     """
 
     if not samples:
